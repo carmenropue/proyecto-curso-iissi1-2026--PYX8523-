@@ -23,5 +23,22 @@ BEGIN
 	WHERE U.nombre=nom AND ci.fechaCita >= DATE_SUB(CURDATE(), INTERVAL 3 MONTH)
 	);
 END//	
-
 #SELECT visitasClientes3meses('Carlos');
+
+#RF9
+DELIMITER //
+CREATE OR REPLACE FUNCTION mesConMasCitasAnio(p_anio INT)
+RETURNS INT
+READS SQL DATA
+BEGIN
+    DECLARE v_mes INT;
+    SELECT MONTH(ci.fechaCita)
+    INTO v_mes
+    FROM citas ci
+    WHERE YEAR(ci.fechaCita) = p_anio
+    GROUP BY MONTH(ci.fechaCita)
+    ORDER BY COUNT(*) DESC, v_mes ASC
+    LIMIT 1;
+    RETURN v_mes;
+END//
+#SELECT mesConMasCitasAnio(2025);
