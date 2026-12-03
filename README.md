@@ -221,9 +221,9 @@ Como recepcionista quiero que sea imposible que dos clientes coincidan con una c
 
 Como veterinario es importante que cada mascota se registre con un chip que sea único y no se repita.
 
-#### R.N.04. Dos citas no se pueden realizar a la vez
+#### R.N.04. Asignación correcta de clínica
 
-Como director general quiero que dos citas no pueden ocurrir en una misma clínica a una misma hora.
+Como recepcionista quiero que una cita solo pueda registrarse en una clínica concreta si el veterinario que le va a atender trabaja o realiza visitasen esa misma clínica.
 
 #### R.N.05. Dos muestras no pueden tener el mismo ID que las identifique
 
