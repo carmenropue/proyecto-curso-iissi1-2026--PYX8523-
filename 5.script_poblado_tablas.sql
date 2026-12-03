@@ -4,7 +4,7 @@ INSERT INTO usuarios (dni, fechaNacimiento, nombre, correoElectronico, telefono)
 ('48736878F', '1984-08-28', 'Jesús', 'jesus@token.com', 638101004), #GESTOR DE PRUEBAS
 ('67834289H', '1970-02-28', 'Pepe', 'pepe@director.com', 683829423), #DIRECTORGENERAL
 ('45628135W', '2002-11-11', 'Carlos', 'carlos@gmail.com', 650065552), #CLIENTE
-('98732748H', '1999-04-10', 'Juan', 'juan@gmail.com', 987438294) #RECEPCIONISTA
+('98732748H', '1999-04-10', 'Juan', 'juan@gmail.com', 987438294), #RECEPCIONISTA
 ('45612374G', '2001-10-23', 'Begoña', 'ña@gmail.com', 654326165),#CLIENTE
 ('15642378D', '2006-12-24', 'Maria Dolores', 'mariadoremifa@gmail.com', 657896543), #CLIENTE
 ('75648912F', '1994-10-30', 'Mar', 'oceano@gmail.com', 678923432),#CLIENTE
