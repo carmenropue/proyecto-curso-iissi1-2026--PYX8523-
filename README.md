@@ -221,9 +221,9 @@ Como recepcionista quiero que sea imposible que dos clientes coincidan con una c
 
 Como veterinario es importante que cada mascota se registre con un chip que sea único y no se repita.
 
-#### R.N.04. Un veterinario no puede estar en dos clínicas a la vez
+#### R.N.04. Dos citas no se pueden realizar a la vez
 
-Como director general quiero que un mismo veterinario (identificado por su DNI) no pueda estar trabajando a la vez en dos clínicas distintas
+Como director general quiero que dos citas no pueden ocurrir en una misma clínica a una misma hora.
 
 #### R.N.05. Dos muestras no pueden tener el mismo ID que las identifique
 
