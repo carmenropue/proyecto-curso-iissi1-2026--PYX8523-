@@ -60,7 +60,7 @@ Con la introducción de la base de datos, buscamos agilizar el proceso de búsqu
   Como recepcionista de la clínica quiero poder eliminar de la lista de citas las consultas ya realizadas y poder añadir nuevas citas.
   
   #### R.F.02.**Modificación de lista de trabajadores**:
-  Como Director de la empresa, quiero poder añadir/eliminar recepcionista, así como modificar salario y centro de los mismos.
+  Como Director de la empresa, quiero poder modificar  el salario y centro de los trabajadores (recepcionista,gestor de muestras y veterinario).
 
   #### R.F.03.**Datos técnicos de la mascota**:
   Como veterinario de la clínica quiero poder añadir a la ficha médica de la mascota los resultados de la consulta, lo pendiente para la         próxima cita y poder modificar algún dato si fuera necesario.
