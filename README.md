@@ -80,8 +80,8 @@ Con la introducción de la base de datos, buscamos agilizar el proceso de búsqu
   #### R.F.08.**Consultar número de visitas**:
   Como director general quiero ver el número total de visitas en los últimos 3 meses de cada cliente.
 
-  #### R.F.09.**Día con más citas**:
-  Como director general quiero ver cuál es el día con más citas en un año específico.
+  #### R.F.09.**Mes con más citas**:
+  Como director general quiero ver cuál es el mes con más citas en un año específico.
 
   #### R.F.10.**Veterinario con más consultas**:
   Como director general quiero saber qué veterinario ha atendido más mascotas durante los últimos 3 meses, mostrando su nombre y el número total de consultas realizadas.
