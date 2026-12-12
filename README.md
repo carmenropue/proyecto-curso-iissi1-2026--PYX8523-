@@ -227,7 +227,15 @@ Como recepcionista quiero que una cita solo pueda registrarse en una clínica co
 
 #### R.N.05. Dos muestras no pueden tener el mismo ID que las identifique
 
-Como gestor de muestras quiero que cada muestra tenga un ID independiente y que este no pueda repetirse para ninguna otra muestra
+Como gestor de muestras quiero que cada muestra tenga un ID independiente y que este no pueda repetirse para ninguna otra muestra.
+
+#### R.N.06. Un veterinario no puede tener más de 8 citas en un día**
+
+Como veterinario quiero tener tiempo suficiente para atender a todos los pacientes correctamente.
+
+#### R.N.07. Un veterinario solo puede atender en una clínica por día**
+
+Como gerente de las clínicas quiero que todas las citas de un veterinario en un mismo día natural se realicen en una única clínica, para organizar bien los turnos y evitar desplazamientos entre centros durante la jornada.
 
 **Pruebas de aceptación**
 - Descripción de la primera comprobación a realizar:
