@@ -139,3 +139,26 @@ BEGIN
     RETURN v_mes;
 END//
 #SELECT mesConMasCitasAnio(2025);
+
+#RF10
+DELIMITER //
+CREATE PROCEDURE VeterinarioMasConsultas3Meses()
+BEGIN
+    SELECT 
+        u.nombre AS nombreVeterinario,
+        COUNT(c.citaId) AS totalConsultas
+    FROM Veterinarios v
+    NATURAL JOIN Citas c
+    LEFT JOIN Usuarios u 
+        ON v.veterinarioId = u.usuarioId
+    WHERE c.fechaCita >= DATE_SUB(CURDATE(), INTERVAL 3 MONTH)
+      AND c.estadoCita = 'Completado'
+    GROUP BY v.veterinarioId, u.nombre
+    ORDER BY totalConsultas DESC
+    LIMIT 1;
+END//
+
+DELIMITER ;
+
+
+CALL VeterinarioMasConsultas3Meses();
