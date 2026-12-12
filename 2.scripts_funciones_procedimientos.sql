@@ -10,6 +10,103 @@ CREATE OR REPLACE PROCEDURE
 	
 	#CALL pInsertCita('2026-12-03', 30,'Pendiente', 5, 1, 2, 1)
 
+#RF4
+DELIMITER //
+
+CREATE OR REPLACE FUNCTION
+	GastoSalariosClinica(n VARCHAR(50))
+	RETURNS DECIMAL(10,2)
+BEGIN
+	DECLARE gastoRecepcionistas DECIMAL(10,2);
+   DECLARE gastoVeterinarios DECIMAL(10,2);
+
+   SET gastoRecepcionistas = (
+   	SELECT SUM(R.salario)
+      FROM Recepcionistas R JOIN Clinicas C
+      ON R.clinicaId = C.clinicaId
+      WHERE C.nombre = n
+   );
+
+   SET gastoVeterinarios = (
+   	SELECT SUM(V.salario)
+      FROM Veterinarios V JOIN VeterinariosClinicas VC
+      ON V.veterinarioId = VC.veterinarioId
+      JOIN Clinicas C
+      ON VC.clinicaId = C.clinicaId
+      WHERE C.nombre = n
+   );
+    
+    RETURN gastoRecepcionistas + gastoVeterinarios;
+END //
+
+DELIMITER ;
+
+#RF5
+DELIMITER //
+
+CREATE OR REPLACE PROCEDURE
+	ModificarPrueba(id INT,
+   e ENUM("Recibida","Procesando","Enviada"),
+   fr DATE,
+   r varchar(100))
+BEGIN
+	UPDATE Pruebas P SET P.estadoPrueba = e,
+                        P.fechaResolucion = fr,
+                        P.resultado = r
+   						WHERE P.pruebaId = id;
+END //
+
+DELIMITER ;
+
+DELIMITER //
+
+CREATE OR REPLACE PROCEDURE
+	ConsultarPrueba(id INT)
+BEGIN
+	SELECT * FROM Pruebas WHERE pruebaId = id;
+END //
+
+DELIMITER ;
+
+#RF6
+DELIMITER //
+
+CREATE OR REPLACE PROCEDURE
+	PruebasPendientes()
+BEGIN
+	SELECT P.pruebaId,
+   	M.nombre AS nombreMascota,
+   	UC.nombre AS nombreCliente,
+  		UV.nombre AS nombreVeterinario
+   FROM Pruebas P
+   JOIN Mascotas M ON P.mascotaId = M.mascotaId
+   JOIN Clientes C ON M.clienteId = C.clienteId
+   JOIN Usuarios UC ON UC.usuarioId = C.clienteId
+   JOIN Veterinarios V ON P.veterinarioId = V.veterinarioId
+   JOIN Usuarios UV ON UV.usuarioId = V.veterinarioId
+   WHERE P.estadoPrueba = "Recibida";
+   
+END //
+
+DELIMITER ;
+
+#RF7
+DELIMITER //
+
+CREATE OR REPLACE PROCEDURE
+	CitasDelDia()
+BEGIN
+	SELECT UC.nombre AS nombreCliente,
+   	M.nombre AS nombreMascota
+   FROM Citas C
+   JOIN Clientes CL ON C.clienteId = CL.clienteId
+   JOIN Usuarios UC ON UC.usuarioId = CL.clienteId
+   JOIN Mascotas M ON C.mascotaId = M.mascotaId
+   WHERE C.fechaCita = CURDATE();
+   
+END //
+
+DELIMITER ;
 		
 #RF8
 DELIMITER //
