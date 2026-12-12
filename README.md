@@ -75,7 +75,7 @@ Con la introducción de la base de datos, buscamos agilizar el proceso de búsqu
   Como gestor de muestras quiero consultar todas las muestras pendientes de analizar, mostrando el nombre de la mascota, el cliente al que pertenece y el veterinario que solicitó el análisis.
 
   #### R.F.07.**Citas del día**:
-  Como recepcionista quiero saber el nombre del cliente, el nombre de la mascota y la hora de todas las citas gestionadas para hoy.
+  Como recepcionista quiero saber el nombre del cliente y el nombre de la mascota de todas las citas gestionadas para hoy.
 
   #### R.F.08.**Consultar número de visitas**:
   Como director general quiero ver el número total de visitas en los últimos 3 meses de cada cliente.
