@@ -69,10 +69,10 @@ Con la introducción de la base de datos, buscamos agilizar el proceso de búsqu
   Como director general quiero poder consultar el gasto total mensual en salarios de los trabajadores (recepcionistas y veterinarios) asignados a una clínica concreta, indicando el nombre de la clínica, para controlar los costes de personal de cada centro.
 
   #### R.F.05.**Modificar los datos de las pruebas**:
-  Como gestor de muestras quiero tener la posibilidad de acceder a los datos de las pruebas que realicemos y poder modificar los mismos añadiendo los datos de las muestras analizadas en última instancia.
+  Como gestor de muestras quiero tener la posibilidad de acceder a los datos de las pruebas que realicemos y poder modificar los mismos añadiendo los datos de las pruebas analizadas en última instancia.
 
-  #### R.F.06.**Muestras pendientes**:
-  Como gestor de muestras quiero consultar todas las muestras pendientes de analizar, mostrando el nombre de la mascota, el cliente al que pertenece y el veterinario que solicitó el análisis.
+  #### R.F.06.**Pruebas pendientes**:
+  Como gestor de muestras quiero consultar todas las pruebas pendientes de analizar, mostrando el nombre de la mascota, el cliente al que pertenece y el veterinario que solicitó el análisis.
 
   #### R.F.07.**Citas del día**:
   Como recepcionista quiero saber el nombre del cliente y el nombre de la mascota de todas las citas gestionadas para hoy.
