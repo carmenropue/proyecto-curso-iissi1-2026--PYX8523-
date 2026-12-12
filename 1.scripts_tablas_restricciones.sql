@@ -123,7 +123,7 @@ CREATE TABLE Vacunas (
 
 CREATE TABLE Citas (
     citaId INT PRIMARY KEY AUTO_INCREMENT,
-    fechaCita DATE NOT NULL,
+    fechaCita DATETIME NOT NULL,
     duracion INT NOT NULL CHECK (duracion > 0),
     estadoCita ENUM('Pendiente','Completado') NOT NULL DEFAULT 'Pendiente',
     clienteId INT NOT NULL,
