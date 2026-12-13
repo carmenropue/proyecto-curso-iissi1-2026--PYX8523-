@@ -47,7 +47,35 @@ BEGIN
     END IF;
 END //
 DELIMITER ;
+#RF3
+DELIMITER //
+CREATE OR REPLACE PROCEDURE pGestionarVacuna(
+    idMascota INT,
+    nombreVacuna VARCHAR(100),
+    fechaVacuna DATE,
+    idVacunaSuministrada INT
+)
+BEGIN
+    -- 1. Añadir una vacuna pendiente a la mascota, comprobando siempre que los campos no sean nulos
+    IF (nombreVacuna IS NOT NULL AND fechaVacuna IS NOT NULL) THEN
+        INSERT INTO Vacunas (nombre, fecha, mascotaId)
+        VALUES (nombreVacuna, fechaVacuna, idMascota);
+    END IF;
 
+    -- 2. Esta parte del codigo solo sirve para marcar suministrada la vacuna anteriormente insertada,
+    IF (idVacunaSuministrada IS NOT NULL) THEN
+        UPDATE Vacunas
+        SET estadoVacuna = 'Suministrada'
+        WHERE vacunaId = idVacunaSuministrada AND mascotaId = idMascota;
+    END IF;
+END //
+DELIMITER ;
+
+-- 1. Añadir una vacuna pendiente a la idMascota 1 (Tony)
+	#CALL pGestionarVacuna(1, 'Vacuna Rabia', '2026-12-20', NULL);
+
+-- 2. Marcar la vacuna de una mascota como suministrada, poniendo el idVacuna
+	#CALL pGestionarVacuna(1, NULL, NULL, 3);
 
 #RF4
 DELIMITER //
