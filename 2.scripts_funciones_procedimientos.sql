@@ -10,6 +10,45 @@ CREATE OR REPLACE PROCEDURE
 	
 	#CALL pInsertCita('2026-12-03', 30,'Pendiente', 5, 1, 2, 1)
 
+#RF2
+DELIMITER //
+CREATE OR REPLACE PROCEDURE pModificarTrabajador(
+    idUsuario INT,
+    nuevoSalario DECIMAL(10, 2),
+    clinicaAntiguaId INT,
+    nuevaClinicaId INT
+)
+BEGIN
+    -- 1.Comprueba que el usuarioId coincide con el recepcionsita y actualiza sus datos
+    IF EXISTS (SELECT * FROM Recepcionistas WHERE recepcionistaId = idUsuario) THEN
+        IF (nuevoSalario IS NOT NULL) THEN
+            UPDATE Recepcionistas SET salario = nuevoSalario WHERE recepcionistaId = idUsuario;
+        END IF;
+        IF (nuevaClinicaId IS NOT NULL) THEN
+            UPDATE Recepcionistas SET clinicaId = nuevaClinicaId WHERE recepcionistaId = idUsuario;
+        END IF;
+
+    -- 2. Comprueba si es un gestor, en este caso no tiene clinica asociada
+    ELSEIF EXISTS (SELECT * FROM Gestores_Pruebas WHERE gestorPruebasId = idUsuario) THEN
+        IF (nuevoSalario IS NOT NULL) THEN
+            UPDATE Gestores_Pruebas SET salario = nuevoSalario WHERE gestorPruebasId = idUsuario;
+        END IF;
+
+    -- 3. Comprueba si es veterinario, actualiza su salario, y los Ids de la tabla VeterinariosClinica
+    ELSEIF EXISTS (SELECT * FROM Veterinarios WHERE veterinarioId = idUsuario) THEN
+        IF (nuevoSalario IS NOT NULL) THEN
+            UPDATE Veterinarios SET salario = nuevoSalario WHERE veterinarioId = idUsuario;
+        END IF;
+        IF (clinicaAntiguaId IS NOT NULL AND nuevaClinicaId IS NOT NULL) THEN
+            UPDATE VeterinariosClinicas 
+            SET clinicaId = nuevaClinicaId 
+            WHERE veterinarioId = idUsuario AND clinicaId = clinicaAntiguaId;
+        END IF;
+    END IF;
+END //
+DELIMITER ;
+
+
 #RF4
 DELIMITER //
 
