@@ -62,8 +62,8 @@ Con la introducción de la base de datos, buscamos agilizar el proceso de búsqu
   #### R.F.02.**Modificación de lista de trabajadores**:
   Como Director de la empresa, quiero poder modificar  el salario y centro de los trabajadores (recepcionista,gestor de muestras y veterinario).
 
-  #### R.F.03.**Datos técnicos de la mascota**:
-  Como veterinario de la clínica quiero poder añadir a la ficha médica de la mascota los resultados de la consulta, lo pendiente para la         próxima cita y poder modificar algún dato si fuera necesario.
+  #### R.F.03.**Gestión de vacunación de la Mascota**:
+  Como veterinario de la clínica, quiero poder registrar una nueva vacuna pendiente en la ficha de una mascota y actualizar su estado a suministrada una vez aplicada.
 
   #### R.F.04.**Gasto en salario por clínicas**:
   Como director general quiero poder consultar el gasto total mensual en salarios de los trabajadores (recepcionistas y veterinarios) asignados a una clínica concreta, indicando el nombre de la clínica, para controlar los costes de personal de cada centro.
