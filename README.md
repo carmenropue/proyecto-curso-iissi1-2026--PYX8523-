@@ -359,7 +359,8 @@ El gestor de pruebas "Jesús" consulta la prueba "PR-001", correspondiente a una
 | RF-8  | X        |           |          |          | X    |       |        | X       |       |       |        |        |        |        |        |        |        |        |        |        | X       |
 | RF-9  |         |           |          |          | X    |       |        | X       |       |       |        |        |        |        |        |        |        |        |        |        |        |
 | RF-10 |          | X         |          |          | X    |       |        | X       |       |       |        |        | X       |        |        |        |        |        |        |        | X       |
-
+| RF-11 |        | X      | X      |        |        |        |        | X       |      |      |        |       |        |    | X |   |   |   |   |   |   |
+| RF-12 | X | X |   | X |   |   | X |   |   |   |   |   |   |   |   |   |   |   |   | X |   |
 
 |       | Cliente  | Empleado  | Clinica  | Mascota  | Cita | Prueba| Vacuna |Dir. Gen.|Pide|Tiene|Analiza|Solicita|Atiende|Visita|Trabaja|Gestiona|seHaceA|seRealizaEn|Padece|esInyectadaA|acudeA|
 |:------|:---------|:----------|:---------|:---------|:-----|:------|:-------|:--------|:------|:------|:-------|:-------|:-------|:-------|:-------|:-------|:-------|:-------|:-------|:-------|:-------|
