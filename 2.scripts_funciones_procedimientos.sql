@@ -171,7 +171,7 @@ BEGIN
    JOIN Clientes CL ON C.clienteId = CL.clienteId
    JOIN Usuarios UC ON UC.usuarioId = CL.clienteId
    JOIN Mascotas M ON C.mascotaId = M.mascotaId
-   WHERE C.fechaCita = CURDATE();
+   WHERE DATE(C.fechaCita) = CURDATE();
    
 END //
 
