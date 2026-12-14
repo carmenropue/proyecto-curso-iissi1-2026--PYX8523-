@@ -20,10 +20,6 @@ FROM Veterinarios v, Usuarios u
 WHERE v.veterinarioId = u.usuarioId
 ORDER BY v.salario DESC;
 	
-	#SALARIO MEDIO VETERINARIOS
-SELECT AVG(salario) AS salarioMedioVeterinarios
-FROM veterinarios;
-	
 	#SALARIO MAXIMO Y MINIMO VETERINARIOS
 SELECT 
     MAX(salario) AS salarioMaximoVet,
@@ -36,10 +32,6 @@ SELECT
 FROM Recepcionistas r, Usuarios u
 WHERE r.recepcionistaId = u.usuarioId
 ORDER BY r.salario DESC;
-
-	#SALARIO MEDIO RECEPCIONISTAS
-SELECT AVG(salario) AS salarioMedioVeterinarios
-FROM recepcionistas;
 
 	#SALARIO MAXIMO Y MINIMO RECEPCIONISTAS
 SELECT 
@@ -55,9 +47,6 @@ FROM Gestores_Pruebas g, Usuarios u
 WHERE g.gestorPruebasId = u.usuarioId
 ORDER BY g.salario DESC;
 
-	#SALARIO MEDIO GESTORES DE PRUEBAS
-SELECT AVG(salario) AS salarioMedioVeterinarios
-FROM gestores_pruebas;
 
 	#SALARIO MACIMO Y MINIMO GESTORES DE PRUEBAS
 SELECT 
@@ -158,3 +147,17 @@ SELECT
     GROUP BY v.veterinarioId, u.nombre
     ORDER BY totalConsultas DESC
     LIMIT 1;
+
+#RF 11 Salario medio trabajadores
+	#RECEPCIONISTAS
+SELECT AVG(salario) AS salarioMedioVeterinarios
+FROM recepcionistas;
+	
+	#VETERINARIOS
+SELECT AVG(salario) AS salarioMedioVeterinarios
+FROM veterinarios;
+	
+	#GESTORES DE PRUEBAS
+SELECT AVG(salario) AS salarioMedioVeterinarios
+FROM gestores_pruebas;
+
