@@ -19,7 +19,16 @@ SELECT
 FROM Veterinarios v, Usuarios u
 WHERE v.veterinarioId = u.usuarioId
 ORDER BY v.salario DESC;
-
+	
+	#SALARIO MEDIO VETERINARIOS
+SELECT AVG(salario) AS salarioMedioVeterinarios
+FROM veterinarios;
+	
+	#SALARIO MAXIMO Y MINIMO VETERINARIOS
+SELECT 
+    MAX(salario) AS salarioMaximoVet,
+    MIN(salario) AS salarioMinimoVet
+FROM Veterinarios;
 	#RECEPCIONISTAS
 SELECT 
     u.nombre AS nombreRecepcionista,
@@ -28,6 +37,16 @@ FROM Recepcionistas r, Usuarios u
 WHERE r.recepcionistaId = u.usuarioId
 ORDER BY r.salario DESC;
 
+	#SALARIO MEDIO RECEPCIONISTAS
+SELECT AVG(salario) AS salarioMedioVeterinarios
+FROM recepcionistas;
+
+	#SALARIO MAXIMO Y MINIMO RECEPCIONISTAS
+SELECT 
+    MAX(salario) AS salarioMaximo,
+    MIN(salario) AS salarioMinimo
+FROM recepcionistas;
+
 	#GESTOR DE PRUEBAS
 SELECT 
     u.nombre AS nombreGestorPruebas,
@@ -35,6 +54,16 @@ SELECT
 FROM Gestores_Pruebas g, Usuarios u
 WHERE g.gestorPruebasId = u.usuarioId
 ORDER BY g.salario DESC;
+
+	#SALARIO MEDIO GESTORES DE PRUEBAS
+SELECT AVG(salario) AS salarioMedioVeterinarios
+FROM gestores_pruebas;
+
+	#SALARIO MACIMO Y MINIMO GESTORES DE PRUEBAS
+SELECT 
+    MAX(salario) AS salarioMaximo,
+    MIN(salario) AS salarioMinimo
+FROM gestores_pruebas;
 
 #RF 3 Consulta de vacunas suministradas
 SELECT 
@@ -108,7 +137,7 @@ SELECT COUNT(*)
 #RF 9 Citas en el mes actual
 SELECT 
     MONTH(ci.fechaCita) AS numeroMes,
-    MAX(MONTHNAME(ci.fechaCita)) AS nombreMes,
+    MONTHNAME(ci.fechaCita) AS nombreMes,
     COUNT(*) AS totalCitas
 FROM Citas ci
 WHERE YEAR(ci.fechaCita) = YEAR(CURDATE())
