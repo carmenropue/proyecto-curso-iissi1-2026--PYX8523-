@@ -227,7 +227,7 @@ Como veterinario es importante que cada mascota se registre con un chip que sea 
 
 #### R.N.04. Asignación correcta de clínica
 
-Como recepcionista quiero que una cita solo pueda registrarse en una clínica concreta si el veterinario que le va a atender trabaja o realiza visitasen esa misma clínica.
+Como recepcionista quiero que una cita solo pueda registrarse en una clínica concreta si el veterinario que le va a atender trabaja o realiza visitas en esa misma clínica.
 
 #### R.N.05. Dos muestras no pueden tener el mismo ID que las identifique
 
@@ -269,6 +269,17 @@ Como gerente de las clínicas quiero que todas las citas de un veterinario en un
     - Se crea una segunda muestra y se le intenta asignar el mismo ID que la primera muestra.
     - Se recibe un error porque ese ID ya está asignado a una muestra.
 
+- Descripción de la sexta comprobación a realizar:
+    - Se añade un veterinario asignado a una clínica y se registra un cliente con una mascota.
+    - Se crean 8 citas para ese veterinario en un mismo día, sin que coincidan en horario.
+    - Se intenta crear una novena cita para ese veterinario el mismo día.
+    - Se recibe un error porque el veterinario ya tiene 8 citas ese día.
+
+- Descripción de la séptima comprobación a realizar:
+    - Se añade un veterinario que realiza visitas en dos clínicas distintas (clínica A y clínica B).
+    - Se crea una cita para ese veterinario en la clínica A un día concreto.
+    - Se intenta crear otra cita para ese mismo veterinario, ese mismo día, en la clínica B.
+    - Se recibe un error porque el veterinario ya tiene una cita ese día en otra clínica.
 
 ### 4.2. Mapa de historias de usuario (opcional)
 
