@@ -16,7 +16,7 @@ Con la introducción de la base de datos, buscamos agilizar el proceso de búsqu
 
 [![Vista previa de la documentación](./preview-pdf.png)](./JJCC1.pdf)
 
-
+![Gráficas de las clinicas](./graficos_veterinaria.jpeg)
 
 ## 2. Glosario de términos
 
