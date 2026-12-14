@@ -26,9 +26,9 @@ DELIMITER ;
 
 -- PRUEBAS RN-01 (la 1ª debe fallar, la 2ª debe funcionar):
 # INSERT INTO Pruebas (tipo, fechaEmision, fechaResolucion, veterinarioId, mascotaId)
-#   VALUES ('Sangre', '2026-12-10', '2026-12-01', 1, 1); -- Error
+#   VALUES ('Sangre', '2026-12-10', '2026-12-01', 1, 1); -- ERROR
 # INSERT INTO Pruebas (tipo, fechaEmision, fechaResolucion, veterinarioId, mascotaId)
-#   VALUES ('Sangre', '2026-12-01', '2026-12-10', 1, 1);
+#   VALUES ('Sangre', '2026-12-01', '2026-12-10', 1, 1); -- OK
 
 
 /* ==========================================
