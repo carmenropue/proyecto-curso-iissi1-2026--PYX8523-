@@ -71,6 +71,9 @@ INSERT INTO mascotas (numeroMicrochip, especie, fechaNacimiento,nombre,peso,raza
 (11, 'chinchilla', '2022-10-15', 'Nube', 0.65, 'estándar', 'femenino', 9),
 (12, 'iguanas', '2021-08-05', 'Spike', 2.40, 'verde', 'masculino', 10);
 
+INSERT INTO veterinariosclinicas (veterinarioId, clinicaId) VALUES
+(1, 1), (1, 2), (11, 2), (11, 3);
+
 INSERT INTO citas (fechaCita, duracion, estadoCita, clienteId, veterinarioId, mascotaId, clinicaId) VALUES
 ('2026-12-13 10:00:00', 30, 'Pendiente', 5, 1, 2, 1),
 ('2024-11-11 10:00:00', 48, 'Completado', 5, 1, 1, 1),
@@ -103,5 +106,3 @@ INSERT INTO vacunas (nombre, fecha, estadoVacuna, mascotaId) VALUES
 ('Rabia', '2026-11-22', 'Suministrada', 8),
 ('Influenza equina', '2026-12-28', 'Pendiente', 10);
 
-INSERT INTO veterinariosclinicas (veterinarioId, clinicaId) VALUES
-(1, 1), (1, 2), (11, 2), (11, 3);
