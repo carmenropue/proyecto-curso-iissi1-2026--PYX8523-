@@ -110,7 +110,7 @@ END //
 
 DELIMITER ;
 
-#SELECT GastoSalariosClinica('Clinica JJCC Madrid');
+#SELECT GastoSalariosClinica("Clinica JJCC Madrid");
 
 #RF5
 DELIMITER //
@@ -165,6 +165,8 @@ END //
 
 DELIMITER ;
 
+#CALL PruebasPendientes();
+
 #RF7
 DELIMITER //
 
@@ -182,6 +184,8 @@ BEGIN
 END //
 
 DELIMITER ;
+
+#CALL CitasDelDia();
 		
 #RF8
 DELIMITER //
