@@ -20,10 +20,6 @@ FROM Veterinarios v, Usuarios u
 WHERE v.veterinarioId = u.usuarioId
 ORDER BY v.salario DESC;
 	
-	#SALARIO MEDIO VETERINARIOS
-SELECT AVG(salario) AS salarioMedioVeterinarios
-FROM veterinarios;
-	
 	#SALARIO MAXIMO Y MINIMO VETERINARIOS
 SELECT 
     MAX(salario) AS salarioMaximoVet,
@@ -36,10 +32,6 @@ SELECT
 FROM Recepcionistas r, Usuarios u
 WHERE r.recepcionistaId = u.usuarioId
 ORDER BY r.salario DESC;
-
-	#SALARIO MEDIO RECEPCIONISTAS
-SELECT AVG(salario) AS salarioMedioVeterinarios
-FROM recepcionistas;
 
 	#SALARIO MAXIMO Y MINIMO RECEPCIONISTAS
 SELECT 
@@ -55,9 +47,6 @@ FROM Gestores_Pruebas g, Usuarios u
 WHERE g.gestorPruebasId = u.usuarioId
 ORDER BY g.salario DESC;
 
-	#SALARIO MEDIO GESTORES DE PRUEBAS
-SELECT AVG(salario) AS salarioMedioVeterinarios
-FROM gestores_pruebas;
 
 	#SALARIO MACIMO Y MINIMO GESTORES DE PRUEBAS
 SELECT 
@@ -158,3 +147,28 @@ SELECT
     GROUP BY v.veterinarioId, u.nombre
     ORDER BY totalConsultas DESC
     LIMIT 1;
+
+#RF 11 Salario medio trabajadores
+	#RECEPCIONISTAS
+SELECT AVG(salario) AS salarioMedioVeterinarios
+FROM recepcionistas;
+	
+	#VETERINARIOS
+SELECT AVG(salario) AS salarioMedioVeterinarios
+FROM veterinarios;
+
+	#GESTORES DE PRUEBAS
+SELECT AVG(salario) AS salarioMedioVeterinarios
+FROM gestores_pruebas;
+
+#RF 12 Todas las vacunas pendientes
+SELECT v.vacunaId,	
+	v.nombre AS nombreVacuna,
+    v.fecha AS fechaProgramada,
+    m.nombre AS nombreMascota,
+    u.nombre AS nombreDueno
+FROM Vacunas v NATURAL JOIN Mascotas m
+LEFT JOIN Clientes c ON m.clienteId = c.clienteId
+LEFT JOIN Usuarios u ON c.clienteId = u.usuarioId
+WHERE v.estado = 'Pendiente'
+ORDER BY v.fecha ASC;
