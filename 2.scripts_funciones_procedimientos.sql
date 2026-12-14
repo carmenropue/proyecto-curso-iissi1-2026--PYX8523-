@@ -242,7 +242,19 @@ DELIMITER ;
 
 -- CALL VeterinarioMasConsultas3Meses();
 #RF11
+DELIMITER //
+CREATE OR REPLACE FUNCTION salarioMedioRecepcionistas()
+RETURNS DECIMAL(10,2)
+BEGIN
+	DECLARE salarioMedio DECIMAL(10,2) DEFAULT 0;
+	SELECT AVG(r.salario) INTO salarioMedio FROM recepcionistas r;
+	
+	RETURN salarioMedio;
+END //
 
+DELIMITER ;
+
+--SELECT salarioMedioRecepcionistas();
 
 #RF12
 DELIMITER //
