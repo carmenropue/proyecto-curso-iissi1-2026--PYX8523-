@@ -105,10 +105,12 @@ BEGIN
       WHERE C.nombre = n
    );
     
-    RETURN gastoRecepcionistas + gastoVeterinarios;
+    RETURN IFNULL(gastoRecepcionistas, 0) + IFNULL(gastoVeterinarios, 0);
 END //
 
 DELIMITER ;
+
+#SELECT GastoSalariosClinica("Clinica JJCC Madrid");
 
 #RF5
 DELIMITER //
@@ -127,7 +129,7 @@ END //
 
 DELIMITER ;
 
-#CALL ModificarPrueba(1, "Enviada", "2026-9-28", "fractura");
+#CALL ModificarPrueba(1, "Enviada", "2026-09-28", "Fractura");
 
 DELIMITER //
 
@@ -163,6 +165,8 @@ END //
 
 DELIMITER ;
 
+#CALL PruebasPendientes();
+
 #RF7
 DELIMITER //
 
@@ -180,6 +184,8 @@ BEGIN
 END //
 
 DELIMITER ;
+
+#CALL CitasDelDia();
 		
 #RF8
 DELIMITER //
