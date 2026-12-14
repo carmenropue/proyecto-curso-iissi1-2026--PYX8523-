@@ -127,6 +127,8 @@ END //
 
 DELIMITER ;
 
+#CALL ModificarPrueba(1, "Enviada", "2026-9-28", "fractura");
+
 DELIMITER //
 
 CREATE OR REPLACE PROCEDURE
