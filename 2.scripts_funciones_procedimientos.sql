@@ -241,3 +241,21 @@ DELIMITER ;
 
 
 -- CALL VeterinarioMasConsultas3Meses();
+#RF11
+
+
+#RF12
+DELIMITER //
+CREATE OR REPLACE FUNCTION vacunasPendientes(n_mascotaId INT)
+RETURNS INT
+BEGIN
+	DECLARE vacunasPendientesTotales INT DEFAULT 0;
+	SELECT COUNT(*) INTO vacunasPendientesTotales FROM vacunas v
+	WHERE v.estadoVacuna='Pendiente' AND v.mascotaId=n_mascotaId;
+	
+	RETURN vacunasPendientesTotales;
+END //
+
+DELIMITER ;
+
+-- SELECT vacunasPendientes(1);	
