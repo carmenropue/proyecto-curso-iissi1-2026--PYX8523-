@@ -26,7 +26,7 @@ DELIMITER ;
 
 -- PRUEBAS RN-01 (la 1ª debe fallar, la 2ª debe funcionar):
 # INSERT INTO Pruebas (tipo, fechaEmision, fechaResolucion, veterinarioId, mascotaId)
-#   VALUES ('Sangre', '2026-12-10', '2026-12-01', 1, 1);
+#   VALUES ('Sangre', '2026-12-10', '2026-12-01', 1, 1); -- Error
 # INSERT INTO Pruebas (tipo, fechaEmision, fechaResolucion, veterinarioId, mascotaId)
 #   VALUES ('Sangre', '2026-12-01', '2026-12-10', 1, 1);
 
@@ -149,7 +149,7 @@ DELIMITER ;
         WHERE veterinarioId = NEW.veterinarioId 
         AND DATE(fechaCita) = DATE(NEW.fechaCita));
 
-        IF (numCitas >= 8) THEN --No cuenta la nueva cita, entonces si es > 8, podría llegar a tener 9.
+        IF (numCitas >= 8) THEN -- No cuenta la nueva cita, entonces si es > 8, podría llegar a tener 9.
             SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'Error (R.N.06): El veterinario ya tiene 8 citas en ese día.';
         END IF;
@@ -222,7 +222,7 @@ END//
 
 DELIMITER ;
 
-- PRUEBAS RN-07 (el veterinario 1 está en las clínicas 1 y 2):
+-- PRUEBAS RN-07 (el veterinario 1 está en las clínicas 1 y 2):
 # INSERT INTO Citas (fechaCita, duracion, clienteId, veterinarioId, mascotaId, clinicaId)
 #   VALUES ('2026-12-24 09:00:00', 30, 5, 1, 1, 1);   -- OK
 # INSERT INTO Citas (fechaCita, duracion, clienteId, veterinarioId, mascotaId, clinicaId)

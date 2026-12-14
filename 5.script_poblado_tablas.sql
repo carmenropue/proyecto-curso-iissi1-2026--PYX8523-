@@ -72,12 +72,12 @@ INSERT INTO mascotas (numeroMicrochip, especie, fechaNacimiento,nombre,peso,raza
 (12, 'iguanas', '2021-08-05', 'Spike', 2.40, 'verde', 'masculino', 10);
 
 INSERT INTO citas (fechaCita, duracion, estadoCita, clienteId, veterinarioId, mascotaId, clinicaId) VALUES
-('2026-12-13', 30, 'Pendiente', 5, 1, 2, 1),
-('2024-11-11', 48, 'Completado', 5, 1, 1, 1),
-('2026-10-15', 25, 'Completado', 7, 1, 6, 2),
-('2026-11-02', 40, 'Completado', 8, 11, 8, 2),
-('2026-11-20', 35, 'Completado', 9, 11, 10, 3),
-('2026-12-18', 20, 'Pendiente', 10, 1, 12, 1);
+('2026-12-13 10:00:00', 30, 'Pendiente', 5, 1, 2, 1),
+('2024-11-11 10:00:00', 48, 'Completado', 5, 1, 1, 1),
+('2026-10-15 09:30:00', 25, 'Completado', 7, 1, 6, 2),
+('2026-11-02 12:00:00', 40, 'Completado', 8, 11, 8, 2),
+('2026-11-20 16:00:00', 35, 'Completado', 9, 11, 10, 3),
+('2026-12-18 11:30:00', 20, 'Pendiente', 10, 1, 12, 1);
 
 INSERT INTO pruebas (tipo, estadoPrueba, fechaEmision, fechaResolucion, resultado, gestorPruebasId, veterinarioId, mascotaId) VALUES
 ('Radiografia', 'Recibida', '2026-11-09', '2026-11-11', 'Luxación', 2, 1, 2),
@@ -103,3 +103,5 @@ INSERT INTO vacunas (nombre, fecha, estadoVacuna, mascotaId) VALUES
 ('Rabia', '2026-11-22', 'Suministrada', 8),
 ('Influenza equina', '2026-12-28', 'Pendiente', 10);
 
+INSERT INTO veterinariosclinicas (veterinarioId, clinicaId) VALUES
+(1, 1), (1, 2), (11, 2), (11, 3);
