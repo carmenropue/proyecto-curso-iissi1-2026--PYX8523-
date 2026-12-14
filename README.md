@@ -466,28 +466,43 @@ El gestor de pruebas "Jesús" consulta la prueba "PR-001", correspondiente a una
 
 En el modelo conceptual existe una jerarquía, la herencia de Usuario, con las subclases Cliente, Gestor de pruebas, Veterinario, Recepcionista y Director general. La estrategi elegida es una relación por cada clase. En este caso, cada subclase tiene un identificador propio como clave primaria y una clave foránea usuarioId hacia Usuarios. Se ha elegido esta estrategia porque cada subclase tiene asociaciones distintas, los datos comunes se definen solo una vez y prevenimos muchos valores nulos.
 
+### 8. Matriz de trazabilidad MC/SQL
 
-### 8. Matriz de trazabilidad MC/SQL (opcional):
+Relaciona los elementos del modelo conceptual (entidades, asociaciones) y las reglas de negocio con los elementos del modelo tecnológico (tablas, triggers y constraints declarativas).
 
-- Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
-- Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3
+| | Cliente | Empleado | Clinica | Mascota | Cita | Prueba | Vacuna | Dir. Gen. | Pide | Tiene | Analiza | Solicita | Atiende | Visita | Trabaja | Gestiona | seRealizaEn | Padece | esInyectadaA | acudeA | RN-1 | RN-2 | RN-3 | RN-4 | RN-5 | RN-6 | RN-7 |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| TABLA-1 Usuarios | X | X |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| TABLA-2 Clientes | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| TABLA-3 Gestores_Pruebas |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| TABLA-4 Veterinarios |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| TABLA-5 Director_General |  |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| TABLA-6 Clinicas |  |  | X |  |  |  |  | X |  |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |
+| TABLA-7 Recepcionistas |  | X | X |  |  |  |  |  |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |
+| TABLA-8 Mascotas | X |  |  | X |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  | X |  |  |  |  |
+| TABLA-9 Pruebas |  | X |  | X |  | X |  |  |  |  | X | X |  |  |  |  |  |  |  |  |  |  |  |  | X |  |  |
+| TABLA-10 Enfermedades |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |
+| TABLA-11 Vacunas |  |  |  | X |  |  | X |  |  |  |  |  |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |
+| TABLA-12 Citas | X | X | X | X | X |  |  |  | X |  |  |  | X |  |  |  | X |  |  | X |  |  |  |  |  |  |  |
+| TABLA-13 VeterinariosClinicas |  | X | X |  |  |  |  |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| TRIG-1 (RN-01) |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X |  |  |  |  |  |  |
+| TRIG-2 (RN-02) |  | X |  |  | X |  |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  | X |  |  |  |  |  |
+| TRIG-3 (RN-04) |  | X | X |  | X |  |  |  |  |  |  |  | X | X |  |  | X |  |  |  |  |  |  | X |  |  |  |
+| TRIG-4 (RN-06) |  | X |  |  | X |  |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  | X |  |
+| TRIG-5 (RN-07) |  | X | X |  | X |  |  |  |  |  |  |  | X |  |  |  | X |  |  |  |  |  |  |  |  |  | X |
+| CONST-1 UNIQUE microchip (RN-03) |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X |  |  |  |  |
+| CONST-2 PK pruebaId (RN-05) |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X |  |  |
+| CONST-3 UNIQUE dni | X | X |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| CONST-4 CHECK salario >= 0 |  | X |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| CONST-5 CHECK peso > 0 |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| CONST-6 CHECK duracion > 0 (cita) |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| CONST-7 UNIQUE nombre clínica |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| CONST-8 UNIQUE (veterinarioId, clinicaId) |  | X | X |  |  |  |  |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| CONST-9 UNIQUE (mascotaId, descripcion) |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |
+| CONST-10 CHECK duracion > 0 (enfermedad) |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |
 
-|       | EntidadX   | AsociaciónX  | RestricciónX  | Entidad2 ...   | 
-|:-------|:-------|:-------|:-------|:-------|
-| TABLA-1 |        |        |        |        |
-| TABLA-2 |        |        |        |        |
-| TABLA-3 |        |        |        |        |
-| TABLA-4 |        |        |        |        |
-| TRIG-1 |        |        |        |        |
-| TRIG-2 | X      | X      |        | X      |
-| TRIG-3 |        | X      |        | X      |
-| TRIG-4 |        |        | X      |        |
-| CONST-1 |        |        |        |        |
-| CONST-2 | X      | X      |        | X      |
-| CONST-3 |        | X      |        | X      |
-| CONST-4 |        |        | X      |        |
 
-Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
+
 -- fin entregable 3 --
 
 ## Referencias
