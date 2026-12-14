@@ -156,8 +156,19 @@ FROM recepcionistas;
 	#VETERINARIOS
 SELECT AVG(salario) AS salarioMedioVeterinarios
 FROM veterinarios;
-	
+
 	#GESTORES DE PRUEBAS
 SELECT AVG(salario) AS salarioMedioVeterinarios
 FROM gestores_pruebas;
 
+#RF 12 Todas las vacunas pendientes
+SELECT v.vacunaId,	
+	v.nombre AS nombreVacuna,
+    v.fecha AS fechaProgramada,
+    m.nombre AS nombreMascota,
+    u.nombre AS nombreDueno
+FROM Vacunas v NATURAL JOIN Mascotas m
+LEFT JOIN Clientes c ON m.clienteId = c.clienteId
+LEFT JOIN Usuarios u ON c.clienteId = u.usuarioId
+WHERE v.estado = 'Pendiente'
+ORDER BY v.fecha ASC;
