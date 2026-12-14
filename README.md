@@ -85,6 +85,8 @@ Con la introducción de la base de datos, buscamos agilizar el proceso de búsqu
 
   #### R.F.10.**Veterinario con más consultas**:
   Como director general quiero saber qué veterinario ha atendido más mascotas durante los últimos 3 meses, mostrando su nombre y el número total de consultas realizadas.
+  #### R.F.11. **Salario medio de los recepcionistas**
+  Como director general quiero saber el salario medio de mis recepcionistas que tengo contratado en todas las clinicas de la empresa para poder llevar las cuentas y los recortes
 
 
 #### 4.1.1. Requisitos de información
