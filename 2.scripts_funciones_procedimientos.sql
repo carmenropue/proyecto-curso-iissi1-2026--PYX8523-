@@ -139,6 +139,8 @@ END //
 
 DELIMITER ;
 
+#CALL ConsultarPrueba(1);
+
 #RF6
 DELIMITER //
 
