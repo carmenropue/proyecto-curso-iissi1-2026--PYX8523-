@@ -47,7 +47,7 @@ BEGIN
     END IF;
 END //
 DELIMITER ;
-
+-- call pModificarTrabajador(6,2200.0,1,2)
 
 #RF3
 DELIMITER //
